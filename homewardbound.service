@@ -1,0 +1,46 @@
+# Systemd service file for Homeward Bound Phoenix App
+# Copy this file to /etc/systemd/system/homewardbound.service
+# 
+# Installation:
+# 1. sudo cp homewardbound.service /etc/systemd/system/
+# 2. sudo systemctl daemon-reload
+# 3. sudo systemctl enable homewardbound
+# 4. sudo systemctl start homewardbound
+
+[Unit]
+Description=Homeward Bound Phoenix Application
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/homewardbound_phoenix
+Environment="MIX_ENV=prod"
+Environment="PORT=4000"
+Environment="DATABASE_URL=ecto://postgres:password@localhost/homewardbound_prod"
+Environment="SECRET_KEY_BASE=CHANGE_ME_TO_A_64_CHAR_SECRET"
+Environment="PHX_HOST=cats.timarbuckle.com"
+
+# Start command
+ExecStart=/usr/local/bin/mix phx.server
+
+# Restart on failure
+Restart=on-failure
+RestartSec=5
+StartLimitInterval=0
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/homewardbound_phoenix/priv/static/uploads
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=homewardbound
+
+[Install]
+WantedBy=multi-user.target

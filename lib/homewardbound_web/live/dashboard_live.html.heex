@@ -1,0 +1,58 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+        <.link navigate={~p"/"} class="text-blue-600 hover:text-blue-800 font-medium">
+          ← Back to Cats
+        </.link>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Total Cats -->
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-2">Total Available Cats</h2>
+      <p class="text-5xl font-bold text-blue-600"><%= @stats.total %></p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- By Gender -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Cats by Gender</h2>
+        <%= if map_size(@stats.by_gender) > 0 do %>
+          <div class="space-y-3">
+            <%= for {gender, count} <- @stats.by_gender do %>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-700 font-medium"><%= gender || "Unknown" %></span>
+                <span class="text-2xl font-bold text-blue-600"><%= count %></span>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-gray-500">No data available</p>
+        <% end %>
+      </div>
+
+      <!-- By Location -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Cats by Location</h2>
+        <%= if map_size(@stats.by_location) > 0 do %>
+          <div class="space-y-3">
+            <%= for {location, count} <- @stats.by_location do %>
+              <div class="flex justify-between items-center">
+                <span class="text-gray-700 font-medium"><%= location || "Unknown" %></span>
+                <span class="text-2xl font-bold text-blue-600"><%= count %></span>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-gray-500">No data available</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
